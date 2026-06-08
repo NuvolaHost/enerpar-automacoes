@@ -16,7 +16,7 @@ automaticamente no banco local e, ao dar `git push`, também no banco de produç
 powershell -ExecutionPolicy Bypass -File .\setup\setup.ps1
 
 # 2. Sobe a aplicação
-php -S localhost:8000 -t public
+php -S localhost:8000
 ```
 
 Acesse <http://localhost:8000>.
@@ -41,7 +41,8 @@ MySQL de produção. Passo a passo completo na seção 9 de
 ## Estrutura
 
 ```
-public/index.php   -> página inicial (hello world) + status do banco
+index.php          -> página inicial (hello world) + status do banco
+.htaccess          -> bloqueia o acesso web a .env, src/, migrations/, migrate.php
 src/               -> Env, Database (conexão PDO) e bootstrap
 migrations/        -> arquivos .sql numerados (a estrutura do banco)
 migrate.php        -> aplica as migrations pendentes

@@ -81,4 +81,4 @@ try {
 }
 
 Write-Host "`nSetup concluído! Rode a aplicação com:" -ForegroundColor Green
-Write-Host "    php -S localhost:8000 -t public" -ForegroundColor White
+Write-Host "    php -S localhost:8000" -ForegroundColor White

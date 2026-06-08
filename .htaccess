@@ -1,0 +1,14 @@
+# Como TODO o projeto fica na mesma pasta pública do site, este arquivo bloqueia
+# o acesso pela web aos arquivos/pastas que NÃO devem ser servidos ao navegador
+# (credenciais, código-fonte, migrations, etc.). Só o index.php fica acessível.
+
+# Bloqueia arquivos sensíveis por nome/extensão (.env, .yml, .sql, .md, migrate.php)
+<FilesMatch "(^\.env)|(\.ya?ml$)|(\.sql$)|(\.md$)|(^migrate\.php$)|(^\.htaccess$)">
+    Require all denied
+</FilesMatch>
+
+# Bloqueia pastas internas (código, migrations, setup, metadados do git)
+RedirectMatch 403 ^/(src|migrations|setup|\.github|\.git)(/|$)
+
+# Garante que o index.php seja a página padrão
+DirectoryIndex index.php

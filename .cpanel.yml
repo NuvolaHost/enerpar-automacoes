@@ -7,30 +7,26 @@
 # os caminhos precisam ser literais.
 deployment:
   tasks:
-    # Caminhos de destino no servidor:
-    #   DEPLOYPATH -> document root do subdomínio automacoes.enerpar.com.br
-    #                 (onde fica o index.php acessível pela web)
-    #   APPPATH    -> /home/enerparbr/ (fora da web): src/, migrations/ e o
-    #                 .env de produção ficam aqui, longe do navegador
+    # DEPLOYPATH = document root do subdomínio automacoes.enerpar.com.br.
+    # TODO o projeto fica nesta mesma pasta (index.php, src/, migrations/,
+    # migrate.php e o .env). O .htaccess bloqueia o acesso web aos arquivos
+    # sensíveis (.env, src/, migrations/, migrate.php).
     #
     # IMPORTANTE: crie o subdomínio automacoes.enerpar.com.br no cPanel
-    # (Domains → Create A New Domain) ANTES do primeiro deploy. Confira o
-    # "Document Root" que o cPanel mostrar e ajuste o DEPLOYPATH abaixo se for
-    # diferente (algumas contas usam /home/enerparbr/public_html/automacoes/).
+    # (Domains → Create A New Domain) ANTES do primeiro deploy e confira o
+    # "Document Root" — ajuste o DEPLOYPATH abaixo se for diferente.
     - export DEPLOYPATH=/home/enerparbr/automacoes.enerpar.com.br/
-    - export APPPATH=/home/enerparbr/
+    - /bin/mkdir -p              $DEPLOYPATH
 
-    # --- Código da aplicação (fora da pasta pública, mais seguro) ---
-    - /bin/cp -R src         $APPPATH
-    - /bin/cp -R migrations  $APPPATH
-    - /bin/cp migrate.php    $APPPATH
-
-    # --- Arquivos públicos (o conteúdo de public/ vira a raiz do subdomínio) ---
-    - /bin/mkdir -p          $DEPLOYPATH
-    - /bin/cp -R public/.    $DEPLOYPATH
+    # --- Copia todos os arquivos do projeto para a pasta do site ---
+    - /bin/cp index.php          $DEPLOYPATH
+    - /bin/cp migrate.php        $DEPLOYPATH
+    - /bin/cp .htaccess          $DEPLOYPATH
+    - /bin/cp -R src             $DEPLOYPATH
+    - /bin/cp -R migrations      $DEPLOYPATH
 
     # --- Roda as migrations no banco de PRODUÇÃO do cPanel ---
     # O .env de produção (com as credenciais do MySQL do cPanel) deve existir
-    # em $APPPATH/.env — crie-o uma única vez via Gerenciador de Arquivos do
+    # em $DEPLOYPATH/.env — crie-o uma única vez via Gerenciador de Arquivos do
     # cPanel. Ele não vem do git (está no .gitignore).
-    - cd $APPPATH && /usr/local/bin/php migrate.php
+    - cd $DEPLOYPATH && /usr/local/bin/php migrate.php

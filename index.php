@@ -4,14 +4,14 @@
  * Ponto de entrada da aplicação (servidor web).
  *
  * Rode localmente com:
- *   php -S localhost:8000 -t public
+ *   php -S localhost:8000
  *
  * E acesse http://localhost:8000 no navegador.
  */
 
 declare(strict_types=1);
 
-require __DIR__ . '/../src/bootstrap.php';
+require __DIR__ . '/src/bootstrap.php';
 
 header('Content-Type: text/html; charset=utf-8');
 

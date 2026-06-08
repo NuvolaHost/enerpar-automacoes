@@ -20,7 +20,7 @@ Ele contém as regras obrigatórias deste projeto.
 
 ## Comandos
 
-- Subir o site: `php -S localhost:8000 -t public`
+- Subir o site: `php -S localhost:8000`
 - Rodar migrations: `php migrate.php`
 - Status das migrations: `php migrate.php status`
 - Setup do zero (Windows, instala PHP/MySQL): `powershell -ExecutionPolicy Bypass -File .\setup\setup.ps1`

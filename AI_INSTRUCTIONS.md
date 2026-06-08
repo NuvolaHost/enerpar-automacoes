@@ -19,7 +19,8 @@ Estrutura:
 
 ```
 .
-├── public/index.php        # Página inicial (hello world) + status do banco
+├── index.php               # Página inicial (hello world) + status do banco
+├── .htaccess               # Bloqueia o acesso web a .env, src/, migrations/, migrate.php
 ├── src/
 │   ├── bootstrap.php        # Carrega .env e as classes
 │   ├── Env.php              # Leitor do arquivo .env
@@ -28,10 +29,16 @@ Estrutura:
 │   └── 0001_exemplo_create_clientes.sql
 ├── migrate.php              # Roda as migrations pendentes
 ├── setup/                   # Scripts de instalação automática (Windows)
-├── .github/workflows/       # Action que roda migrations no push
+├── .github/workflows/       # Action de deploy para o cPanel
+├── .cpanel.yml              # Tarefas de deploy executadas no servidor cPanel
 ├── .env.example             # Modelo de configuração
 └── AI_INSTRUCTIONS.md       # (este arquivo)
 ```
+
+> **Tudo numa pasta só:** `index.php`, `src/`, `migrations/` e `migrate.php` ficam
+> no mesmo diretório (tanto no local quanto no servidor cPanel). Por isso o
+> `.htaccess` é essencial — ele impede que o navegador acesse o `.env` (senhas)
+> e o código-fonte.
 
 ---
 
@@ -75,7 +82,7 @@ Quando o usuário pedir uma funcionalidade que envolve dados:
 3. **Rode** `php migrate.php` localmente e confirme o sucesso.
 4. **Escreva o código PHP** que usa esse dado (use a classe `Database::connect()`
    para obter o PDO e fazer as consultas — veja o exemplo no item 6).
-5. **Teste** rodando `php -S localhost:8000 -t public`.
+5. **Teste** rodando `php -S localhost:8000`.
 6. Quando estiver tudo certo, **faça commit e push**. O push dispara o **deploy
    para o cPanel**, que publica os arquivos e roda as mesmas migrations no banco
    de produção automaticamente.
@@ -217,7 +224,7 @@ evitar SQL injection. Nunca monte SQL concatenando dados do usuário.
 | Setup completo (Windows) | `powershell -ExecutionPolicy Bypass -File .\setup\setup.ps1` |
 | Rodar migrations pendentes | `php migrate.php` |
 | Ver status das migrations | `php migrate.php status` |
-| Subir o site local | `php -S localhost:8000 -t public` |
+| Subir o site local | `php -S localhost:8000` |
 | Instalar só o MySQL | `powershell -ExecutionPolicy Bypass -File .\setup\install-mysql.ps1` |
 
 ---
@@ -244,20 +251,22 @@ Como funciona (dois arquivos trabalhando juntos):
 2. **`.cpanel.yml`** (roda DENTRO do servidor cPanel): copia os arquivos para os
    lugares certos e executa `php migrate.php` no banco de produção.
 
-Layout no servidor (o `.cpanel.yml` cuida disso):
+Layout no servidor (o `.cpanel.yml` cuida disso) — tudo na mesma pasta:
 
 ```
-/home/enerparbr/
-├── .env                          <- credenciais do MySQL de PRODUÇÃO (criado 1x, fora do git)
-├── src/                          <- código (fora da pasta pública = mais seguro)
+/home/enerparbr/automacoes.enerpar.com.br/   <- document root do subdomínio
+├── .env          <- credenciais do MySQL de PRODUÇÃO (criado 1x, fora do git)
+├── .htaccess     <- bloqueia acesso web a .env, src/, migrations/, migrate.php
+├── index.php     <- a única página servida ao navegador
+├── src/
 ├── migrations/
-├── migrate.php
-└── automacoes.enerpar.com.br/    <- conteúdo de public/ (raiz do subdomínio, index.php aqui)
+└── migrate.php
 ```
 
 > Site publicado em **https://automacoes.enerpar.com.br**. O `DEPLOYPATH` no
 > `.cpanel.yml` aponta para o document root desse subdomínio — crie o subdomínio
-> no cPanel antes do primeiro deploy e confirme que o caminho bate.
+> no cPanel antes do primeiro deploy e confirme que o caminho bate. Como tudo
+> fica na pasta pública, o `.htaccess` é o que protege o `.env` e o código.
 
 ### Configuração inicial (feita uma única vez)
 
