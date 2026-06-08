@@ -41,7 +41,7 @@ try {
 <body>
     <div class="card">
         <h1>Hello World 👋</h1>
-        <p>O projeto base em PHP está funcionando.</p>
+        <p>O projeto base em PHP está funcionando!</p>
         <p><strong>Banco de dados:</strong> <?= htmlspecialchars($statusBanco) ?></p>
     </div>
 </body>
