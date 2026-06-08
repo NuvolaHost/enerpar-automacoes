@@ -247,13 +247,17 @@ Como funciona (dois arquivos trabalhando juntos):
 Layout no servidor (o `.cpanel.yml` cuida disso):
 
 ```
-/home/USUARIO/
-├── .env            <- credenciais do MySQL de PRODUÇÃO (criado 1x, fora do git)
-├── src/            <- código (fora da pasta pública = mais seguro)
+/home/enerparbr/
+├── .env                          <- credenciais do MySQL de PRODUÇÃO (criado 1x, fora do git)
+├── src/                          <- código (fora da pasta pública = mais seguro)
 ├── migrations/
 ├── migrate.php
-└── public_html/    <- conteúdo de public/ (a raiz do site, index.php aqui)
+└── automacoes.enerpar.com.br/    <- conteúdo de public/ (raiz do subdomínio, index.php aqui)
 ```
+
+> Site publicado em **https://automacoes.enerpar.com.br**. O `DEPLOYPATH` no
+> `.cpanel.yml` aponta para o document root desse subdomínio — crie o subdomínio
+> no cPanel antes do primeiro deploy e confirme que o caminho bate.
 
 ### Configuração inicial (feita uma única vez)
 

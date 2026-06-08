@@ -8,10 +8,16 @@
 deployment:
   tasks:
     # Caminhos de destino no servidor:
-    #   DEPLOYPATH -> raiz pública do site (onde fica o index.php acessível)
-    #   APPPATH    -> uma pasta acima da pública (onde ficam src/, migrations/
-    #                 e o .env de produção, fora do alcance do navegador)
-    - export DEPLOYPATH=/home/enerparbr/public_html/
+    #   DEPLOYPATH -> document root do subdomínio automacoes.enerpar.com.br
+    #                 (onde fica o index.php acessível pela web)
+    #   APPPATH    -> /home/enerparbr/ (fora da web): src/, migrations/ e o
+    #                 .env de produção ficam aqui, longe do navegador
+    #
+    # IMPORTANTE: crie o subdomínio automacoes.enerpar.com.br no cPanel
+    # (Domains → Create A New Domain) ANTES do primeiro deploy. Confira o
+    # "Document Root" que o cPanel mostrar e ajuste o DEPLOYPATH abaixo se for
+    # diferente (algumas contas usam /home/enerparbr/public_html/automacoes/).
+    - export DEPLOYPATH=/home/enerparbr/automacoes.enerpar.com.br/
     - export APPPATH=/home/enerparbr/
 
     # --- Código da aplicação (fora da pasta pública, mais seguro) ---
@@ -19,7 +25,8 @@ deployment:
     - /bin/cp -R migrations  $APPPATH
     - /bin/cp migrate.php    $APPPATH
 
-    # --- Arquivos públicos (a pasta public/ vira a raiz do site) ---
+    # --- Arquivos públicos (o conteúdo de public/ vira a raiz do subdomínio) ---
+    - /bin/mkdir -p          $DEPLOYPATH
     - /bin/cp -R public/.    $DEPLOYPATH
 
     # --- Roda as migrations no banco de PRODUÇÃO do cPanel ---
