@@ -1,0 +1,5 @@
+#!/bin/sh
+# Roda as migrations automaticamente após trocar de branch / checkout.
+# Instalado por setup/setup.ps1.
+echo "[git hook] Rodando migrations após checkout..."
+php "$(git rev-parse --show-toplevel)/migrate.php"

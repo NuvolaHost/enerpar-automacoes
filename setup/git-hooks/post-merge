@@ -1,0 +1,5 @@
+#!/bin/sh
+# Roda as migrations automaticamente após um 'git pull' / merge.
+# Instalado por setup/setup.ps1.
+echo "[git hook] Rodando migrations após merge..."
+php "$(git rev-parse --show-toplevel)/migrate.php"

@@ -1,0 +1,10 @@
+# Variáveis de ambiente locais (contêm senhas — nunca versionar)
+.env
+
+# Dependências (caso use Composer no futuro)
+/vendor/
+
+# Logs e temporários
+*.log
+.DS_Store
+Thumbs.db

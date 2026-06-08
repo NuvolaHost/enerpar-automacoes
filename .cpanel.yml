@@ -1,0 +1,29 @@
+---
+# Tarefas executadas DENTRO do servidor cPanel após o git pull.
+# Disparado automaticamente pela action .github/workflows/deploy.yml.
+#
+# Usuário cPanel: enerparbr
+# Este arquivo roda no servidor, então NÃO pode usar secrets do GitHub —
+# os caminhos precisam ser literais.
+deployment:
+  tasks:
+    # Caminhos de destino no servidor:
+    #   DEPLOYPATH -> raiz pública do site (onde fica o index.php acessível)
+    #   APPPATH    -> uma pasta acima da pública (onde ficam src/, migrations/
+    #                 e o .env de produção, fora do alcance do navegador)
+    - export DEPLOYPATH=/home/enerparbr/public_html/
+    - export APPPATH=/home/enerparbr/
+
+    # --- Código da aplicação (fora da pasta pública, mais seguro) ---
+    - /bin/cp -R src         $APPPATH
+    - /bin/cp -R migrations  $APPPATH
+    - /bin/cp migrate.php    $APPPATH
+
+    # --- Arquivos públicos (a pasta public/ vira a raiz do site) ---
+    - /bin/cp -R public/.    $DEPLOYPATH
+
+    # --- Roda as migrations no banco de PRODUÇÃO do cPanel ---
+    # O .env de produção (com as credenciais do MySQL do cPanel) deve existir
+    # em $APPPATH/.env — crie-o uma única vez via Gerenciador de Arquivos do
+    # cPanel. Ele não vem do git (está no .gitignore).
+    - cd $APPPATH && /usr/local/bin/php migrate.php
